@@ -66,6 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "$GITHUB_WORKSPACE/opencore.assets-${version}.zip" \
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
+            "$GITHUB_WORKSPACE/opencore.assets-${version}.zip" \
             --title "v${version}" \
             --notes "OpenCore 资源包插件 ${version}：为 reims-util 准备 OpenCore 1.0.8 与 OcBinaryData 固定包，支持直连下载、直连失败时经镜像站重试、导入本地资源包，全部按 SHA-256 校验。 / OpenCore assets plugin ${version}: prepares the pinned OpenCore 1.0.8 and OcBinaryData packages for reims-util, with direct downloads, mirror retry after a direct failure, and local import, all verified by SHA-256."
