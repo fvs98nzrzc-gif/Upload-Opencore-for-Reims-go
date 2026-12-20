@@ -84,6 +84,8 @@ reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
 
 The archive contains `plugin.json`, the view pages, the sidecar sources, `README.md`, `bin/opencore-assets.exe`, and `SHA256SUMS`. `plugin pack` runs the static scan and manifest checks.
 
+Releases are built and published by the public workflow in [`.github/workflows/release.yml`](.github/workflows/release.yml) when a `v*` tag is pushed; the zip committed here is the same file as the `v1.0.3` release asset.
+
 ## How it works and boundaries
 
 - The sidecar walks up from its private data directory `<data root>/plugins/data/opencore.assets/` to find the data root and uses `<data root>/cache/reims-util/` as the cache directory.
@@ -99,8 +101,7 @@ The archive contains `plugin.json`, the view pages, the sidecar sources, `README
 SHA-256 of `opencore.assets-1.0.3.zip`:
 
 ```
-857e0516b94dbb53bc2cdb127bededc21571ea83cf717eb4deb48a832ef252dd
-```
+7a039b06fed2986e7b15494f0635895a50766a434180486dd66918d4ca2347c4```
 
 ## License
 

@@ -84,6 +84,8 @@ reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
 
 打包产物包含 `plugin.json`、视图页面、侧车源码、`README.md`、`bin/opencore-assets.exe` 和 `SHA256SUMS`。`plugin pack` 会做静态扫描与清单校验。
 
+推送 `v*` 标签时，公开工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml) 会构建并发布 GitHub Release；仓库里提交的 zip 与 `v1.0.3` Release 资产是同一个文件。
+
 ## 工作方式与边界
 
 - 侧车从插件私有数据目录 `<数据根>/plugins/data/opencore.assets/` 向上找到数据根，使用 `<数据根>/cache/reims-util/` 作为缓存目录。
@@ -99,7 +101,7 @@ reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
 `opencore.assets-1.0.3.zip` 的 SHA-256：
 
 ```
-857e0516b94dbb53bc2cdb127bededc21571ea83cf717eb4deb48a832ef252dd
+7a039b06fed2986e7b15494f0635895a50766a434180486dd66918d4ca2347c4
 ```
 
 ## 许可
