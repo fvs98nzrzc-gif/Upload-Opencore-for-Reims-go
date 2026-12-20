@@ -14,9 +14,6 @@ jobs:
     env:
       REIMS_GO_PLATFORM: windows-x64
     steps:
-      - name: Checkout plugin repository
-        uses: actions/checkout@v4
-
       - name: Checkout Reims-Go CLI source
         uses: actions/checkout@v4
         with:
@@ -34,6 +31,10 @@ jobs:
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
+          # This repository uses SHA-256 object IDs; clone the tag directly
+          # instead of actions/checkout, which cannot fetch such a commit by id.
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" \
+            "https://github.com/${GITHUB_REPOSITORY}.git" plugin-src
           cd reims-go
           mkdir -p cmd/reims-doctor plugins/opencore-assets
           cat > cmd/reims-doctor/main.go <<'EOF'
@@ -50,7 +51,7 @@ jobs:
           }
           EOF
           CGO_ENABLED=0 go build -o "$RUNNER_TEMP/reims-go-cli" ./cmd/reims-doctor
-          cp -r "$GITHUB_WORKSPACE/plugins/opencore-assets/." plugins/opencore-assets/
+          cp -r "$GITHUB_WORKSPACE/plugin-src/plugins/opencore-assets/." plugins/opencore-assets/
           rm -rf plugins/opencore-assets/bin plugins/opencore-assets/dist
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" \
             -o plugins/opencore-assets/bin/opencore-assets.exe ./plugins/opencore-assets/sidecar
