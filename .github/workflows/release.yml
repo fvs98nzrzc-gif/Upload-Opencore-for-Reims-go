@@ -1,0 +1,70 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      REIMS_GO_PLATFORM: windows-x64
+    steps:
+      - name: Checkout plugin repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Reims-Go CLI source
+        uses: actions/checkout@v4
+        with:
+          repository: Nwflower/Reims-Go
+          ref: main
+          path: reims-go
+
+      - name: Setup Go from Reims-Go go.mod
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: reims-go/go.mod
+
+      - name: Build CLI, sidecar and plugin archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          cd reims-go
+          mkdir -p cmd/reims-doctor plugins/opencore-assets
+          cat > cmd/reims-doctor/main.go <<'EOF'
+          package main
+
+          import (
+          	"os"
+
+          	"github.com/Nwflower/reims-go/internal/cli"
+          )
+
+          func main() {
+          	os.Exit(cli.Main(os.Args[1:]))
+          }
+          EOF
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/reims-go-cli" ./cmd/reims-doctor
+          cp -r "$GITHUB_WORKSPACE/plugins/opencore-assets/." plugins/opencore-assets/
+          rm -rf plugins/opencore-assets/bin plugins/opencore-assets/dist
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" \
+            -o plugins/opencore-assets/bin/opencore-assets.exe ./plugins/opencore-assets/sidecar
+          "$RUNNER_TEMP/reims-go-cli" plugin doctor --json ./plugins/opencore-assets
+          "$RUNNER_TEMP/reims-go-cli" plugin pack \
+            --out "$GITHUB_WORKSPACE/opencore.assets-${version}.zip" ./plugins/opencore-assets
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "$GITHUB_WORKSPACE/opencore.assets-${version}.zip" \
+            --title "v${version}" \
+            --notes "OpenCore 资源包插件 ${version}：为 reims-util 准备 OpenCore 1.0.8 与 OcBinaryData 固定包，支持直连下载、直连失败时经镜像站重试、导入本地资源包，全部按 SHA-256 校验。 / OpenCore assets plugin ${version}: prepares the pinned OpenCore 1.0.8 and OcBinaryData packages for reims-util, with direct downloads, mirror retry after a direct failure, and local import, all verified by SHA-256."
