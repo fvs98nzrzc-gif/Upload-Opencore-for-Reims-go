@@ -23,7 +23,7 @@ Reims-Go 创建 macOS 虚拟机时需要上面两个包。直连 GitHub 失败�
 
 ## 安装
 
-1. 下载本仓库根目录的 [`opencore.assets-1.0.3.zip`](opencore.assets-1.0.3.zip)。
+1. 下载本仓库根目录的 [`opencore.assets-1.0.4.zip`](opencore.assets-1.0.4.zip)。
 2. 在 Reims-Go 打开「插件」页，选择从 zip 导入，选中这个文件。
 3. 插件安装后默认是停用状态。点击启用并确认提示：这是一个 L3 插件，包含原生可执行程序，会以当前 Windows 账户权限运行；声明的权限只有 `ui:slot`（提供视图与命令入口）。
 4. 启用后，在「设置 → 网络」里会出现「OpenCore 资源包」一行，显示两个包是否就绪、缺少哪些包，以及「导入资源包」按钮；也可以从插件页打开同名视图查看完整状态。
@@ -31,7 +31,7 @@ Reims-Go 创建 macOS 虚拟机时需要上面两个包。直连 GitHub 失败�
 命令行等价操作：
 
 ```powershell
-reims-go plugin install opencore.assets-1.0.3.zip
+reims-go plugin install opencore.assets-1.0.4.zip
 reims-go plugin enable --approve-high-risk opencore.assets
 reims-go plugin run opencore.assets status
 ```
@@ -58,7 +58,7 @@ reims-go plugin run opencore.assets status
 ## 仓库内容
 
 ```
-opencore.assets-1.0.3.zip          可直接导入 Reims-Go 的插件包
+opencore.assets-1.0.4.zip          可直接导入 Reims-Go 的插件包
 plugins/opencore-assets/
   plugin.json                      插件清单（ID、权限、命令、视图）
   README.md                        构建与打包说明
@@ -79,12 +79,12 @@ README.zh-CN.md                    本文件
 
 ```powershell
 go build -trimpath -ldflags "-s -w" -o plugins/opencore-assets/bin/opencore-assets.exe ./plugins/opencore-assets/sidecar
-reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
+reims-go plugin pack --out opencore.assets-1.0.4.zip plugins/opencore-assets
 ```
 
 打包产物包含 `plugin.json`、视图页面、侧车源码、`README.md`、`bin/opencore-assets.exe` 和 `SHA256SUMS`。`plugin pack` 会做静态扫描与清单校验。
 
-推送 `v*` 标签时，公开工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml) 会构建并发布 GitHub Release；仓库里提交的 zip 与 `v1.0.3` Release 资产是同一个文件。
+推送 `v*` 标签时，公开工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml) 会构建并发布 GitHub Release；仓库里提交的 zip 与 `v1.0.4` Release 资产是同一个文件。
 
 ## 工作方式与边界
 
@@ -98,7 +98,7 @@ reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
 
 ## 校验
 
-`opencore.assets-1.0.3.zip` 的 SHA-256：
+`opencore.assets-1.0.4.zip` 的 SHA-256：
 
 ```
 7a039b06fed2986e7b15494f0635895a50766a434180486dd66918d4ca2347c4
@@ -106,4 +106,4 @@ reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
 
 ## 许可
 
-插件清单声明为 `Apache-2.0`；仓库根目录的 `LICENSE` 保持仓库创建时的 MIT 许可。
+插件清单与仓库根目录的 `LICENSE` 均为 MIT 许可。

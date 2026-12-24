@@ -20,8 +20,8 @@ go build -trimpath -ldflags "-s -w" -o plugins/opencore-assets/bin/opencore-asse
 ## 打包与导入
 
 ```powershell
-reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
-reims-go plugin install opencore.assets-1.0.3.zip
+reims-go plugin pack --out opencore.assets-1.0.4.zip plugins/opencore-assets
+reims-go plugin install opencore.assets-1.0.4.zip
 ```
 
 插件默认未启用；在「插件」页启用后，全局设置页会出现「OpenCore 资源包」入口，可查看两个资源包的就绪状态、下载（直连失败时经镜像站重试）或导入本地包。

@@ -23,7 +23,7 @@ Whatever route is used, a file that is already in the cache with the right diges
 
 ## Install
 
-1. Download [`opencore.assets-1.0.3.zip`](opencore.assets-1.0.3.zip) from the repository root.
+1. Download [`opencore.assets-1.0.4.zip`](opencore.assets-1.0.4.zip) from the repository root.
 2. In Reims-Go, open the **Plugins** page, choose to install a plugin archive, and pick the zip.
 3. Installed plugins stay disabled by default. Enable it and confirm the notice: this is an L3 plugin that ships a native executable running with your Windows account's privileges; its only declared permission is `ui:slot` (view and command entries).
 4. Once enabled, **Settings â†’ Network** shows an "OpenCore Assets" row with the status of both packages, what is missing, and an **Import package** button. The full status view is also available from the Plugins page.
@@ -31,7 +31,7 @@ Whatever route is used, a file that is already in the cache with the right diges
 Equivalent CLI commands:
 
 ```powershell
-reims-go plugin install opencore.assets-1.0.3.zip
+reims-go plugin install opencore.assets-1.0.4.zip
 reims-go plugin enable --approve-high-risk opencore.assets
 reims-go plugin run opencore.assets status
 ```
@@ -58,7 +58,7 @@ The plugin only handles `OpenCore-1.0.8-RELEASE.zip` and `OcBinaryData-32500d5eâ
 ## Repository layout
 
 ```
-opencore.assets-1.0.3.zip          importable plugin archive for Reims-Go
+opencore.assets-1.0.4.zip          importable plugin archive for Reims-Go
 plugins/opencore-assets/
   plugin.json                      manifest (ID, permissions, commands, view)
   README.md                        build and pack instructions
@@ -79,12 +79,12 @@ Run from the root of a Reims-Go source tree (needs Go and the tree's `pkg/plugin
 
 ```powershell
 go build -trimpath -ldflags "-s -w" -o plugins/opencore-assets/bin/opencore-assets.exe ./plugins/opencore-assets/sidecar
-reims-go plugin pack --out opencore.assets-1.0.3.zip plugins/opencore-assets
+reims-go plugin pack --out opencore.assets-1.0.4.zip plugins/opencore-assets
 ```
 
 The archive contains `plugin.json`, the view pages, the sidecar sources, `README.md`, `bin/opencore-assets.exe`, and `SHA256SUMS`. `plugin pack` runs the static scan and manifest checks.
 
-Releases are built and published by the public workflow in [`.github/workflows/release.yml`](.github/workflows/release.yml) when a `v*` tag is pushed; the zip committed here is the same file as the `v1.0.3` release asset.
+Releases are built and published by the public workflow in [`.github/workflows/release.yml`](.github/workflows/release.yml) when a `v*` tag is pushed; the zip committed here is the same file as the `v1.0.4` release asset.
 
 ## How it works and boundaries
 
@@ -98,11 +98,11 @@ Releases are built and published by the public workflow in [`.github/workflows/r
 
 ## Checksum
 
-SHA-256 of `opencore.assets-1.0.3.zip`:
+SHA-256 of `opencore.assets-1.0.4.zip`:
 
 ```
 7a039b06fed2986e7b15494f0635895a50766a434180486dd66918d4ca2347c4```
 
 ## License
 
-The plugin manifest declares `Apache-2.0`; the repository's `LICENSE` file remains the MIT license created with the repository.
+The plugin manifest and the repository's `LICENSE` file both declare the MIT license.
