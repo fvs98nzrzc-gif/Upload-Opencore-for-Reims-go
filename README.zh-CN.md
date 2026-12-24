@@ -101,7 +101,7 @@ reims-go plugin pack --out opencore.assets-1.0.4.zip plugins/opencore-assets
 `opencore.assets-1.0.4.zip` 的 SHA-256：
 
 ```
-7a039b06fed2986e7b15494f0635895a50766a434180486dd66918d4ca2347c4
+ebc141c77d55cd3f2e5d4a966bdb29828f730dd3c5b0aba225f26b1928372435
 ```
 
 ## 许可

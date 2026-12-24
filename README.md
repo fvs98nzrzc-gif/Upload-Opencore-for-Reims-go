@@ -101,7 +101,7 @@ Releases are built and published by the public workflow in [`.github/workflows/r
 SHA-256 of `opencore.assets-1.0.4.zip`:
 
 ```
-7a039b06fed2986e7b15494f0635895a50766a434180486dd66918d4ca2347c4```
+ebc141c77d55cd3f2e5d4a966bdb29828f730dd3c5b0aba225f26b1928372435```
 
 ## License
 
